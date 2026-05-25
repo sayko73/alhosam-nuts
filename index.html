@@ -1,0 +1,861 @@
+
+html_code = '''<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شركة الحسام للمكسرات والفواكه المجففة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8B4513;
+            --primary-light: #D2691E;
+            --secondary: #DAA520;
+            --accent: #CD853F;
+            --dark: #3E2723;
+            --light: #FFF8E1;
+            --white: #ffffff;
+            --shadow: rgba(0,0,0,0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #FFF8E1 0%, #FFE0B2 100%);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--dark);
+            border: 3px solid var(--white);
+        }
+
+        .logo-text h1 {
+            color: var(--white);
+            font-size: 1.8rem;
+            font-weight: 900;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .logo-text p {
+            color: var(--secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background: var(--secondary);
+            color: var(--dark);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 90px;
+            background: linear-gradient(rgba(62, 39, 35, 0.7), rgba(62, 39, 35, 0.7)), 
+                        url('https://images.unsplash.com/photo-1599599810769-bcde5a160d32?w=1920');
+            background-size: cover;
+            background-position: center;
+            height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23DAA520' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero h2 {
+            font-size: 3.5rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        .hero-badges {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            border: 2px solid var(--secondary);
+            color: var(--white);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Products Section */
+        .products-section {
+            padding: 5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: var(--accent);
+            font-size: 1.2rem;
+            margin-top: 1.5rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px var(--shadow);
+            transition: all 0.4s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            border-color: var(--secondary);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .product-name {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price {
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .product-price span {
+            font-size: 0.9rem;
+            color: var(--accent);
+        }
+
+        .product-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .product-btn:hover {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+            color: var(--dark);
+            transform: scale(1.05);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            z-index: 2;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+            padding: 5rem 2rem;
+            margin-top: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23DAA520' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            border: 2px solid rgba(218, 165, 32, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--secondary);
+            background: rgba(255,255,255,0.15);
+        }
+
+        .contact-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: var(--dark);
+        }
+
+        .contact-card h3 {
+            color: var(--secondary);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card p {
+            color: var(--white);
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .contact-card a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-card a:hover {
+            color: var(--secondary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+            border-top: 4px solid var(--secondary);
+        }
+
+        footer p {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        footer .heart {
+            color: #e74c3c;
+            animation: heartbeat 1.5s ease infinite;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Scroll Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 2rem;
+            }
+            .hero p {
+                font-size: 1.1rem;
+            }
+            .nav-links {
+                display: none;
+            }
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>شركة الحسام</h1>
+                    <p>للمكسرات والفواكه المجففة</p>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#products">منتجاتنا</a></li>
+                <li><a href="#contact">تواصل معنا</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h2>أجود أنواع المكسرات والفواكه المجففة</h2>
+            <p>جودة ممتازة - أسعار منافسة - توصيل سريع</p>
+            <div class="hero-badges">
+                <div class="badge">
+                    <i class="fas fa-check-circle"></i>
+                    جودة عالية
+                </div>
+                <div class="badge">
+                    <i class="fas fa-truck"></i>
+                    توصيل سريع
+                </div>
+                <div class="badge">
+                    <i class="fas fa-award"></i>
+                    منتجات ممتازة
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section" id="products">
+        <div class="section-title fade-in">
+            <h2>منتجاتنا المميزة</h2>
+            <p>تشكيلة واسعة من أجود المكسرات والفواكه المجففة</p>
+        </div>
+
+        <div class="products-grid">
+            <!-- Product 1 -->
+            <div class="product-card fade-in">
+                <span class="product-badge">مكسرات</span>
+                <img src="https://kimi-web-img.moonshot.cn/img/ayoubs.ca/dd2d2ad97d99e426073c245aa05eeabda7fd999b.png" alt="جوز صيني ناشف" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">جوز صيني ناشف</h3>
+                    <div class="product-price">٩٥,٠٠٠ <span>ل.س / كغ</span></div>
+                    <button class="product-btn" onclick="orderProduct('جوز صيني ناشف')">
+                        <i class="fas fa-shopping-cart"></i> اطلب الآن
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card fade-in">
+                <span class="product-badge">فواكه مجففة</span>
+                <img src="https://kimi-web-img.moonshot.cn/img/ayoubs.ca/f2aa4212f883e7bdea0771b26dd538f4672827b0.png" alt="تين مجفف" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">تين مجفف</h3>
+                    <div class="product-price">٧٥,٠٠٠ <span>ل.س / كغ</span></div>
+                    <button class="product-btn" onclick="orderProduct('تين مجفف')">
+                        <i class="fas fa-shopping-cart"></i> اطلب الآن
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card fade-in">
+                <span class="product-badge">كاجو</span>
+                <img src="https://kimi-web-img.moonshot.cn/img/www.goingnuts.in/3c38c7e0f30dcc2f0bac317419ba36ea18f7aa98.jpg" alt="كاجو فلق قياس 180" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">كاجو فلق قياس ١٨٠</h3>
+                    <div class="product-price">١٤٠,٠٠٠ <span>ل.س / كغ</span></div>
+                    <button class="product-btn" onclick="orderProduct('كاجو فلق قياس 180')">
+                        <i class="fas fa-shopping-cart"></i> اطلب الآن
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="product-card fade-in">
+                <span class="product-badge">كاجو</span>
+                <img src="https://kimi-web-img.moonshot.cn/img/tiimg.tistatic.com/af3e322371380e5eab491db6a84b973177a39ff5.jpg" alt="كاجو كسر خشن" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">كاجو كسر خشن</h3>
+                    <div class="product-price">١٠٠,٠٠٠ <span>ل.س / كغ</span></div>
+                    <button class="product-btn" onclick="orderProduct('كاجو كسر خشن')">
+                        <i class="fas fa-shopping-cart"></i> اطلب الآن
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 5 -->
+            <div class="product-card fade-in">
+                <span class="product-badge">كاجو</span>
+                <img src="https://kimi-web-img.moonshot.cn/img/www.nutstoyou.com/03555223b91b5a947fd0a8a7fc3697e21bf7601d.jpg" alt="كاجو حب" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">كاجو حب</h3>
+                    <div class="product-price">١٥٠,٠٠٠ <span>ل.س / كغ</span></div>
+                    <button class="product-btn" onclick="orderProduct('كاجو حب')">
+                        <i class="fas fa-shopping-cart"></i> اطلب الآن
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 6 -->
+            <div class="product-card fade-in">
+                <span class="product-badge">لوز</span>
+                <img src="https://kimi-web-img.moonshot.cn/img/www.nutstoyou.com/aea30f65b5c6017b12cb1cae890840da7cd10fec.jpg" alt="لوز بدمو أمريكي" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">لوز بدمو أمريكي</h3>
+                    <div class="product-price">١٤٠,٠٠٠ <span>ل.س / كغ</span></div>
+                    <button class="product-btn" onclick="orderProduct('لوز بدمو أمريكي')">
+                        <i class="fas fa-shopping-cart"></i> اطلب الآن
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 7 -->
+            <div class="product-card fade-in">
+                <span class="product-badge">لوز</span>
+                <img src="https://kimi-web-img.moonshot.cn/img/thespicespoon.com/607f9f640d5bf348286c17a27036192a52e28ac7.jpg" alt="لوز مقشور أمريكي" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">لوز مقشور أمريكي</h3>
+                    <div class="product-price">١٥٠,٠٠٠ <span>ل.س / كغ</span></div>
+                    <button class="product-btn" onclick="orderProduct('لوز مقشور أمريكي')">
+                        <i class="fas fa-shopping-cart"></i> اطلب الآن
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 8 -->
+            <div class="product-card fade-in">
+                <span class="product-badge">لوز</span>
+                <img src="https://kimi-web-img.moonshot.cn/img/krishival.com/f78df492f8153f869d2d0638c51d9efe8a91b98d.jpg" alt="لوز صنوبري أمريكي" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">لوز صنوبري أمريكي</h3>
+                    <div class="product-price">١٥٠,٠٠٠ <span>ل.س / كغ</span></div>
+                    <button class="product-btn" onclick="orderProduct('لوز صنوبري أمريكي')">
+                        <i class="fas fa-shopping-cart"></i> اطلب الآن
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 9 -->
+            <div class="product-card fade-in">
+                <span class="product-badge">فستق</span>
+                <img src="https://kimi-web-img.moonshot.cn/img/i.sstatic.net/7cf4b590163762a02cfd5d36aee73977489a5e99.jpg" alt="فستق عبيد" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">فستق عبيد</h3>
+                    <div class="product-price">٤٠,٠٠٠ <span>ل.س / كغ</span></div>
+                    <button class="product-btn" onclick="orderProduct('فستق عبيد')">
+                        <i class="fas fa-shopping-cart"></i> اطلب الآن
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 10 -->
+            <div class="product-card fade-in">
+                <span class="product-badge">فستق</span>
+                <img src="https://kimi-web-img.moonshot.cn/img/cpimg.tistatic.com/adb7956745e232ec73dfe24d8728bd84a8534f67.jpg" alt="فستق عبيد صنوبري" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">فستق عبيد صنوبري</h3>
+                    <div class="product-price">٥٠,٠٠٠ <span>ل.س / كغ</span></div>
+                    <button class="product-btn" onclick="orderProduct('فستق عبيد صنوبري')">
+                        <i class="fas fa-shopping-cart"></i> اطلب الآن
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 11 -->
+            <div class="product-card fade-in">
+                <span class="product-badge">زبيب</span>
+                <img src="https://kimi-web-img.moonshot.cn/img/cdn.britannica.com/9ac864a172fead16e776e097b4756bf3054c5832.jpg" alt="زبيب بلدي" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">زبيب بلدي</h3>
+                    <div class="product-price">٥٠,٠٠٠ <span>ل.س / كغ</span></div>
+                    <button class="product-btn" onclick="orderProduct('زبيب بلدي')">
+                        <i class="fas fa-shopping-cart"></i> اطلب الآن
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 12 -->
+            <div class="product-card fade-in">
+                <span class="product-badge">زبيب</span>
+                <img src="https://kimi-web-img.moonshot.cn/img/5.imimg.com/74d0ae971491c230458c5a148d01a95305917961.jpg" alt="أشلميش أول أشقر" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">أشلميش أول أشقر</h3>
+                    <div class="product-price">٧٠,٠٠٠ <span>ل.س / كغ</span></div>
+                    <button class="product-btn" onclick="orderProduct('أشلميش أول أشقر')">
+                        <i class="fas fa-shopping-cart"></i> اطلب الآن
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 13 -->
+            <div class="product-card fade-in">
+                <span class="product-badge">زبيب</span>
+                <img src="https://kimi-web-img.moonshot.cn/img/heerson.com/f837d9a4899e2aa93c0bafb065c870deef3ead14.jpg" alt="زبيب أسود بلا بزر" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">زبيب أسود بلا بزر</h3>
+                    <div class="product-price">٧٥,٠٠٠ <span>ل.س / كغ</span></div>
+                    <button class="product-btn" onclick="orderProduct('زبيب أسود بلا بزر')">
+                        <i class="fas fa-shopping-cart"></i> اطلب الآن
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 14 -->
+            <div class="product-card fade-in">
+                <span class="product-badge">زبيب</span>
+                <img src="https://kimi-web-img.moonshot.cn/img/www.sjlowbros.com.sg/9f444f8b94d853f71d289864e67933a6c3add79f.jpg" alt="زبيب أشقر بلا بزر" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">زبيب أشقر بلا بزر</h3>
+                    <div class="product-price">١٢٥,٠٠٠ <span>ل.س / كغ</span></div>
+                    <button class="product-btn" onclick="orderProduct('زبيب أشقر بلا بزر')">
+                        <i class="fas fa-shopping-cart"></i> اطلب الآن
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 15 -->
+            <div class="product-card fade-in">
+                <span class="product-badge">بذور</span>
+                <img src="https://kimi-web-img.moonshot.cn/img/www.pineappleandcoconut.com/764d5e3c60f9d1b25001337ca530a224f955b75a.jpg" alt="بزر قرع" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">بزر قرع</h3>
+                    <div class="product-price">٧٠,٠٠٠ <span>ل.س / كغ</span></div>
+                    <button class="product-btn" onclick="orderProduct('بزر قرع')">
+                        <i class="fas fa-shopping-cart"></i> اطلب الآن
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 16 -->
+            <div class="product-card fade-in">
+                <span class="product-badge">فستق حلبي</span>
+                <img src="https://kimi-web-img.moonshot.cn/img/anoushusa.com/38e20bf35c92b42fd440348e2a9be16c33cfc329.png" alt="فستق حلبي زهري" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">فستق حلبي زهري</h3>
+                    <div class="product-price">٣٣٥,٠٠٠ <span>ل.س / كغ</span></div>
+                    <button class="product-btn" onclick="orderProduct('فستق حلبي زهري')">
+                        <i class="fas fa-shopping-cart"></i> اطلب الآن
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 17 -->
+            <div class="product-card fade-in">
+                <span class="product-badge">فستق حلبي</span>
+                <img src="https://kimi-web-img.moonshot.cn/img/taybasweets.be/deed2b4f6a11d8204e1631a4f1fff082995e0bea.jpg" alt="فستق حلبي لوظة" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">فستق حلبي لوظة</h3>
+                    <div class="product-price">٤٢٠,٠٠٠ <span>ل.س / كغ</span></div>
+                    <button class="product-btn" onclick="orderProduct('فستق حلبي لوظة')">
+                        <i class="fas fa-shopping-cart"></i> اطلب الآن
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 18 -->
+            <div class="product-card fade-in">
+                <span class="product-badge">تمور</span>
+                <img src="https://kimi-web-img.moonshot.cn/img/greendiamond.co/10a8105da5365820dffbe278e5efecc85f84eea1.jpg" alt="تمر خضري سعودي" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">تمر خضري سعودي</h3>
+                    <div class="product-price">٤٠,٠٠٠ <span>ل.س / كغ</span></div>
+                    <button class="product-btn" onclick="orderProduct('تمر خضري سعودي')">
+                        <i class="fas fa-shopping-cart"></i> اطلب الآن
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 19 -->
+            <div class="product-card fade-in">
+                <span class="product-badge">تمور</span>
+                <img src="https://kimi-web-img.moonshot.cn/img/www.ahlandates.com/f81a46071be4c86b3df85374a316c5feca6c3dda.png" alt="تمر مجدول أردني" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">تمر مجدول أردني</h3>
+                    <div class="product-price">٥٥,٠٠٠ <span>ل.س / كغ</span></div>
+                    <button class="product-btn" onclick="orderProduct('تمر مجدول أردني')">
+                        <i class="fas fa-shopping-cart"></i> اطلب الآن
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 20 -->
+            <div class="product-card fade-in">
+                <span class="product-badge">فواكه مجففة</span>
+                <img src="https://kimi-web-img.moonshot.cn/img/m.media-amazon.com/9cfaef70e116922e1596c41e53c88de83d40b4a3.jpg" alt="قمر الدين نخب أول" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">قمر الدين نخب أول</h3>
+                    <div class="product-price">٥٠,٠٠٠ <span>ل.س / كغ</span></div>
+                    <button class="product-btn" onclick="orderProduct('قمر الدين نخب أول')">
+                        <i class="fas fa-shopping-cart"></i> اطلب الآن
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="section-title" style="margin-bottom: 3rem;">
+            <h2 style="color: var(--secondary);">تواصل معنا</h2>
+            <p style="color: var(--white);">نحن هنا لخدمتكم على مدار الساعة</p>
+        </div>
+        
+        <div class="contact-container">
+            <div class="contact-card fade-in">
+                <div class="contact-icon">
+                    <i class="fas fa-phone-alt"></i>
+                </div>
+                <h3>اتصل بنا</h3>
+                <p><a href="tel:+963966483159">+963 966 483 159</a></p>
+            </div>
+
+            <div class="contact-card fade-in">
+                <div class="contact-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <h3>العنوان</h3>
+                <p>دمشق - الميدان</p>
+            </div>
+
+            <div class="contact-card fade-in">
+                <div class="contact-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h3>ساعات العمل</h3>
+                <p>طوال أيام الأسبوع<br>من ٩ صباحاً حتى ٩ مساءً</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>شركة الحسام للمكسرات والفواكه المجففة <span class="heart">❤</span> جميع الحقوق محفوظة ٢٠٢٦</p>
+    </footer>
+
+    <script>
+        // Scroll Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Order Function
+        function orderProduct(productName) {
+            const phone = '+963966483159';
+            const message = `مرحباً، أود طلب: ${productName}`;
+            const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Header Scroll Effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.padding = '0.5rem 0';
+                header.style.background = 'rgba(62, 39, 35, 0.95)';
+            } else {
+                header.style.padding = '1rem 0';
+                header.style.background = 'linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%)';
+            }
+        });
+    </script>
+
+</body>
+</html>'''
+
+# Save the file
+with open('/mnt/agents/output/AlHassam_Nuts_Website.html', 'w', encoding='utf-8') as f:
+    f.write(html_code)
+
+print("تم إنشاء الموقع بنجاح!")
+print("عدد المنتجات:", 20)
